@@ -6,14 +6,15 @@
  * modifica únicamente WHATSAPP_NUMBER aquí abajo (código de país + 10 dígitos, sin espacios ni "+").
  */
 const CONFIG = {
-  WHATSAPP_NUMBER: "525613019354", // Temporal: +52 56 1301 9354
-  WHATSAPP_DISPLAY: "+52 56 1301 9354",
+  WHATSAPP_NUMBER: "+525641194051", // Temporal: +52 56 1301 9354
+  WHATSAPP_DISPLAY: "+52 56 4119 4051",
   DEFAULT_MESSAGE: "Hola Topografía Zenit, me gustaría solicitar una cotización.",
 };
 
 function buildWhatsAppUrl(message) {
+  const cleanNumber = String(CONFIG.WHATSAPP_NUMBER).replace(/\D/g, "");
   const text = encodeURIComponent(message || CONFIG.DEFAULT_MESSAGE);
-  return `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${text}`;
+  return `https://wa.me/${cleanNumber}?text=${text}`;
 }
 
 /* ==========================================================================

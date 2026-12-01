@@ -9,7 +9,7 @@ Abre `script.js` y cambia la línea `WHATSAPP_NUMBER` al inicio del archivo:
 
 ```js
 const CONFIG = {
-  WHATSAPP_NUMBER: "525613019354", // Reemplaza con tu número definitivo (código de país + 10 dígitos)
+  WHATSAPP_NUMBER: "+525641194051", // Reemplaza con tu número definitivo (código de país + 10 dígitos)
   DEFAULT_MESSAGE: "Hola Topografía Zenit, me gustaría solicitar una cotización.",
 };
 ```
