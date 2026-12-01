@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Topografía Zenit | Levantamientos Topográficos, Deslindes y Fotogrametría en CDMX y EDOMEX</title>
+  <meta
+    name="description"
+    content="Topografía Zenit: levantamientos topográficos, deslindes, fotogrametría con dron y control de obra en CDMX y Estado de México. Cotiza directo por WhatsApp."
+  />
+
+  <!-- Tipografía ligera inspirada en Optimistic (Meta): Plus Jakarta Sans + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- =========================================================
+       NAVEGACIÓN SUPERIOR (Estilo editorial limpio tipo Meta)
+       ========================================================= -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Topografía Zenit - Inicio">
+        <!--
+          ESPACIO PARA LOGO:
+          Cuando tengas tu archivo (ej. img/logo.png o img/logo.svg),
+          reemplaza este div.logo-placeholder por:
+          <img src="img/logo.svg" alt="Topografía Zenit" class="brand-logo" width="160" height="44" />
+        -->
+        <div class="logo-placeholder" role="img" aria-label="Espacio reservado para logotipo de Topografía Zenit">
+          <span class="logo-placeholder-title">LOGO</span>
+          <span class="logo-placeholder-size">160 × 44 px</span>
+        </div>
+        <span class="brand-name">Topografía Zenit</span>
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <a href="#servicios" class="nav-link">Servicios</a>
+        <a href="#proyectos" class="nav-link">Galería</a>
+        <a href="#cobertura" class="nav-link">Cobertura</a>
+        <a href="#cotizar" class="nav-link">Cotización</a>
+      </nav>
+
+      <div class="header-actions">
+        <a
+          href="https://wa.me/525613019354?text=Hola%20Topograf%C3%ADa%20Zenit%2C%20me%20gustar%C3%ADa%20solicitar%20una%20cotizaci%C3%B3n."
+          class="btn btn-primary btn-sm js-wa-link"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-wa-message="Hola Topografía Zenit, me gustaría solicitar una cotización."
+        >
+          <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.19 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+          </svg>
+          <span>Cotizar</span>
+        </a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="site-nav"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- =========================================================
+         HERO PRINCIPAL (Centrado + Carrusel panorámico tipo Meta)
+         ========================================================= -->
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-copy">
+          <div class="eyebrow">CDMX y Estado de México</div>
+          <h1 class="hero-title">
+            Precisión topográfica para dar certeza a cada proyecto.
+          </h1>
+          <p class="hero-subtitle">
+            En <strong>Topografía Zenit</strong> realizamos levantamientos topográficos, deslindes
+            y fotogrametría con dron con respuesta rápida y atención directa.
+          </p>
+
+          <div class="hero-cta-group">
+            <a
+              href="https://wa.me/525613019354?text=Hola%20Topograf%C3%ADa%20Zenit%2C%20quiero%20cotizar%20un%20servicio%20de%20topograf%C3%ADa."
+              class="btn btn-primary btn-lg js-wa-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-wa-message="Hola Topografía Zenit, quiero cotizar un servicio de topografía."
+            >
+              <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.19 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>Cotizar por WhatsApp</span>
+            </a>
+
+            <a href="#servicios" class="btn btn-secondary btn-lg">
+              Ver servicios
+            </a>
+          </div>
+        </div>
+
+        <!-- Fin copy hero -->
+      </div>
+
+      <!-- CARRUSEL PRINCIPAL FULL-BLEED (Sin bordes laterales, estilo Meta) -->
+      <div class="carousel hero-carousel" data-carousel="hero" aria-roledescription="carousel" aria-label="Carrusel principal de proyectos">
+        <div class="carousel-viewport">
+          <div class="carousel-track">
+            <!-- Slide 1 -->
+            <article class="carousel-slide" aria-label="Diapositiva 1 de 4">
+              <!-- Reemplazar .img-placeholder por <img src="img/hero-1.jpg" alt="..." class="media-img" /> -->
+              <div class="img-placeholder img-placeholder-bleed hero-media">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Foto principal 1 — Levantamiento topográfico en campo</p>
+                  <span class="placeholder-dims">Espacio para imagen · 1920 × 1080 px (16:9)</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 2 -->
+            <article class="carousel-slide" aria-label="Diapositiva 2 de 4">
+              <div class="img-placeholder img-placeholder-bleed hero-media">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Foto principal 2 — Fotogrametría con dron</p>
+                  <span class="placeholder-dims">Espacio para imagen · 1920 × 1080 px (16:9)</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 3 -->
+            <article class="carousel-slide" aria-label="Diapositiva 3 de 4">
+              <div class="img-placeholder img-placeholder-bleed hero-media">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Foto principal 3 — Deslinde y trazo de linderos</p>
+                  <span class="placeholder-dims">Espacio para imagen · 1920 × 1080 px (16:9)</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Slide 4 -->
+            <article class="carousel-slide" aria-label="Diapositiva 4 de 4">
+              <div class="img-placeholder img-placeholder-bleed hero-media">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Foto principal 4 — Planos y modelos digitales</p>
+                  <span class="placeholder-dims">Espacio para imagen · 1920 × 1080 px (16:9)</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="carousel-controls">
+            <div class="carousel-dots" role="tablist" aria-label="Seleccionar diapositiva"></div>
+            <div class="carousel-arrows">
+              <span class="carousel-counter" aria-live="polite">1 / 4</span>
+              <button type="button" class="carousel-btn" data-dir="prev" aria-label="Imagen anterior">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button type="button" class="carousel-btn" data-dir="next" aria-label="Imagen siguiente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         BLOQUE NARRATIVO / MISIÓN (Ritmo editorial amplio tipo Meta)
+         ========================================================= -->
+    <section class="mission section section-soft">
+      <div class="container">
+        <div class="mission-inner">
+          <span class="section-tag">Quiénes somos</span>
+          <h2 class="section-title">
+            Medición exacta, tecnología moderna y entregas listas para obra o trámite.
+          </h2>
+          <p class="section-lead">
+            Acompañamos a propietarios, arquitectos, desarrolladores y constructoras en la
+            <strong>Ciudad de México y el Estado de México</strong> con levantamientos claros,
+            confiables y sin complicaciones.
+          </p>
+
+          <div class="highlights-row">
+            <div class="highlight-pill">
+              <span class="highlight-value">CDMX y EDOMEX</span>
+              <span class="highlight-label">Cobertura directa en zona metropolitana</span>
+            </div>
+            <div class="highlight-pill">
+              <span class="highlight-value">Alta precisión</span>
+              <span class="highlight-label">Estación total, GNSS y dron fotogramétrico</span>
+            </div>
+            <div class="highlight-pill">
+              <span class="highlight-value">Entregables CAD / PDF</span>
+              <span class="highlight-label">Planos, curvas de nivel y ortofotos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SERVICIOS (Tarjetas limpias con espacio de imagen + CTA directo)
+         ========================================================= -->
+    <section class="services section" id="servicios">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">Nuestros servicios</span>
+          <h2 class="section-title">Soluciones topográficas a la medida de tu terreno</h2>
+          <p class="section-lead">
+            Selecciona el servicio que necesitas y solicita tu cotización en minutos por WhatsApp.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <!-- Servicio 1 -->
+          <article class="service-card">
+            <div class="img-placeholder ratio-4x3 card-media">
+              <div class="placeholder-inner">
+                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="8.5" cy="10" r="1.5" />
+                  <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                </svg>
+                <p class="placeholder-label">Imagen: Levantamiento topográfico</p>
+                <span class="placeholder-dims">800 × 600 px (4:3)</span>
+              </div>
+            </div>
+            <div class="service-body">
+              <h3>Levantamientos Topográficos</h3>
+              <p>
+                Medición planimétrica y altimétrica de predios urbanos, industriales o rurales,
+                curvas de nivel, ubicación de construcciones y planos en AutoCAD y PDF.
+              </p>
+              <a
+                href="https://wa.me/525613019354?text=Hola%20Topograf%C3%ADa%20Zenit%2C%20me%20interesa%20cotizar%20un%20levantamiento%20topogr%C3%A1fico."
+                class="text-cta js-wa-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-message="Hola Topografía Zenit, me interesa cotizar un levantamiento topográfico."
+              >
+                Cotizar levantamiento <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Servicio 2 -->
+          <article class="service-card">
+            <div class="img-placeholder ratio-4x3 card-media">
+              <div class="placeholder-inner">
+                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="8.5" cy="10" r="1.5" />
+                  <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                </svg>
+                <p class="placeholder-label">Imagen: Deslinde y replanteo</p>
+                <span class="placeholder-dims">800 × 600 px (4:3)</span>
+              </div>
+            </div>
+            <div class="service-body">
+              <h3>Deslindes y Replanteos</h3>
+              <p>
+                Determinación y marcaje físico de linderos, verificación de superficie real vs.
+                escritura, subdivisión o fusión de predios y colocación de vértices.
+              </p>
+              <a
+                href="https://wa.me/525613019354?text=Hola%20Topograf%C3%ADa%20Zenit%2C%20me%20interesa%20cotizar%20un%20deslinde."
+                class="text-cta js-wa-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-message="Hola Topografía Zenit, me interesa cotizar un deslinde."
+              >
+                Cotizar deslinde <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Servicio 3 -->
+          <article class="service-card">
+            <div class="img-placeholder ratio-4x3 card-media">
+              <div class="placeholder-inner">
+                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="8.5" cy="10" r="1.5" />
+                  <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                </svg>
+                <p class="placeholder-label">Imagen: Fotogrametría con dron</p>
+                <span class="placeholder-dims">800 × 600 px (4:3)</span>
+              </div>
+            </div>
+            <div class="service-body">
+              <h3>Fotogrametría con Dron</h3>
+              <p>
+                Vuelos georreferenciados para ortofotos de alta resolución, modelos digitales de
+                elevación (MDE), nubes de puntos y cálculo de volúmenes de tierra.
+              </p>
+              <a
+                href="https://wa.me/525613019354?text=Hola%20Topograf%C3%ADa%20Zenit%2C%20me%20interesa%20cotizar%20fotogrametr%C3%ADa%20con%20dron."
+                class="text-cta js-wa-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-message="Hola Topografía Zenit, me interesa cotizar fotogrametría con dron."
+              >
+                Cotizar fotogrametría <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Servicio 4 -->
+          <article class="service-card">
+            <div class="img-placeholder ratio-4x3 card-media">
+              <div class="placeholder-inner">
+                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <circle cx="8.5" cy="10" r="1.5" />
+                  <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                </svg>
+                <p class="placeholder-label">Imagen: Control de obra y trazo</p>
+                <span class="placeholder-dims">800 × 600 px (4:3)</span>
+              </div>
+            </div>
+            <div class="service-body">
+              <h3>Control de Obra, Trazo y Otros</h3>
+              <p>
+                Trazo de ejes, nivelación de terrenos, cubicación de excavaciones y terracerías,
+                seguimiento de avance de obra y levantamientos arquitectónicos.
+              </p>
+              <a
+                href="https://wa.me/525613019354?text=Hola%20Topograf%C3%ADa%20Zenit%2C%20me%20interesa%20cotizar%20control%20de%20obra%20o%20trazo."
+                class="text-cta js-wa-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-wa-message="Hola Topografía Zenit, me interesa cotizar control de obra o trazo."
+              >
+                Cotizar proyecto <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CARRUSEL DE GALERÍA / TRABAJOS EN CAMPO (Sin bordes laterales,
+         de extremo a extremo como en Meta)
+         ========================================================= -->
+    <section class="gallery section section-soft" id="proyectos">
+      <div class="container">
+        <div class="section-header-split">
+          <div>
+            <span class="section-tag">Galería de trabajos</span>
+            <h2 class="section-title">Espacio para fotografías de campo y entregables</h2>
+            <p class="section-lead">
+              Carrusel preparado para mostrar tus fotografías reales de levantamientos, equipo y
+              vuelos con dron.
+            </p>
+          </div>
+          <div class="carousel-arrows gallery-arrows" data-carousel-controls="gallery">
+            <button type="button" class="carousel-btn" data-dir="prev" aria-label="Ver fotos anteriores">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button type="button" class="carousel-btn" data-dir="next" aria-label="Ver fotos siguientes">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="carousel gallery-carousel" data-carousel="gallery" aria-roledescription="carousel" aria-label="Galería de proyectos">
+        <div class="carousel-viewport gallery-viewport">
+          <div class="carousel-track gallery-track">
+            <article class="gallery-card">
+              <div class="img-placeholder img-placeholder-clean ratio-4x3">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Galería 1 — Estación total en obra</p>
+                  <span class="placeholder-dims">800 × 600 px (4:3)</span>
+                </div>
+              </div>
+              <div class="gallery-caption">
+                <span class="caption-tag">Levantamiento</span>
+                <p>Medición de terreno urbano · CDMX</p>
+              </div>
+            </article>
+
+            <article class="gallery-card">
+              <div class="img-placeholder img-placeholder-clean ratio-4x3">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Galería 2 — Ortofoto aérea</p>
+                  <span class="placeholder-dims">800 × 600 px (4:3)</span>
+                </div>
+              </div>
+              <div class="gallery-caption">
+                <span class="caption-tag">Fotogrametría</span>
+                <p>Vuelo fotogramétrico con dron · EDOMEX</p>
+              </div>
+            </article>
+
+            <article class="gallery-card">
+              <div class="img-placeholder img-placeholder-clean ratio-4x3">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Galería 3 — Marcaje de vértices</p>
+                  <span class="placeholder-dims">800 × 600 px (4:3)</span>
+                </div>
+              </div>
+              <div class="gallery-caption">
+                <span class="caption-tag">Deslinde</span>
+                <p>Delimitación de linderos y mojoneras</p>
+              </div>
+            </article>
+
+            <article class="gallery-card">
+              <div class="img-placeholder img-placeholder-clean ratio-4x3">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Galería 4 — Modelo digital 3D</p>
+                  <span class="placeholder-dims">800 × 600 px (4:3)</span>
+                </div>
+              </div>
+              <div class="gallery-caption">
+                <span class="caption-tag">Entregable</span>
+                <p>Curvas de nivel y modelo de elevación</p>
+              </div>
+            </article>
+
+            <article class="gallery-card">
+              <div class="img-placeholder img-placeholder-clean ratio-4x3">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Galería 5 — Trazo y nivelación</p>
+                  <span class="placeholder-dims">800 × 600 px (4:3)</span>
+                </div>
+              </div>
+              <div class="gallery-caption">
+                <span class="caption-tag">Control de obra</span>
+                <p>Replanteo de ejes estructurales</p>
+              </div>
+            </article>
+
+            <article class="gallery-card">
+              <div class="img-placeholder img-placeholder-clean ratio-4x3">
+                <div class="placeholder-inner">
+                  <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2" />
+                    <circle cx="8.5" cy="10" r="1.5" />
+                    <path d="M21 15l-4.5-4.5a1.5 1.5 0 0 0-2.12 0L7 18" />
+                  </svg>
+                  <p class="placeholder-label">Galería 6 — Plano topográfico final</p>
+                  <span class="placeholder-dims">800 × 600 px (4:3)</span>
+                </div>
+              </div>
+              <div class="gallery-caption">
+                <span class="caption-tag">Planos CAD</span>
+                <p>Entrega digital lista para proyecto</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="container">
+          <div class="carousel-dots gallery-dots" role="tablist" aria-label="Navegar galería"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         COBERTURA Y PROCESO (Split 2 columnas estilo Meta About)
+         ========================================================= -->
+    <section class="coverage section" id="cobertura">
+      <div class="container">
+        <div class="split-layout">
+          <div class="split-content">
+            <span class="section-tag">Zona de trabajo</span>
+            <h2 class="section-title">Cobertura en toda la CDMX y Estado de México</h2>
+            <p class="section-lead">
+              Atendemos proyectos residenciales, comerciales, industriales y terrenos de gran
+              extensión en todas las alcaldías de la Ciudad de México y municipios del EDOMEX.
+            </p>
+
+            <ol class="process-list">
+              <li>
+                <span class="step-num">1</span>
+                <div>
+                  <h3>Envíanos tu ubicación por WhatsApp</h3>
+                  <p>Compártenos qué servicio necesitas y la ubicación aproximada del predio.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div>
+                  <h3>Recibe tu cotización clara y rápida</h3>
+                  <p>Te indicamos alcance, tiempo de entrega y costo sin rodeos.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div>
+                  <h3>Levantamiento en sitio y entrega</h3>
+                  <p>Acudimos al terreno y entregamos tus planos o modelos en formato digital.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="split-media">
+            <div class="img-placeholder ratio-4x3">
+              <div class="placeholder-inner">
+                <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                  <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10Z" />
+                  <circle cx="12" cy="11" r="2.2" />
+                </svg>
+                <p class="placeholder-label">Mapa de cobertura CDMX y EDOMEX o foto de equipo</p>
+                <span class="placeholder-dims">Espacio para imagen · 900 × 675 px (4:3)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN EXCLUSIVA DE COTIZACIÓN (Al llegar aquí desaparece
+         el botón flotante de la esquina inferior derecha)
+         ========================================================= -->
+    <section class="quote-section section" id="cotizar" aria-labelledby="quote-heading">
+      <div class="container">
+        <div class="quote-box">
+          <div class="quote-copy">
+            <span class="section-tag section-tag-dark">Cotización directa</span>
+            <h2 class="quote-title" id="quote-heading">
+              Cotiza tu proyecto ahora mismo por WhatsApp
+            </h2>
+            <p class="quote-subtitle">
+              Haz clic directo para iniciar el chat o selecciona opcionalmente el servicio y tu
+              zona para enviar el mensaje listo.
+            </p>
+            <div class="quote-meta">
+              <span class="meta-badge">Atención directa · CDMX y EDOMEX</span>
+              <span class="meta-phone">WhatsApp: <span class="js-wa-display">+52 56 1301 9354</span></span>
+            </div>
+          </div>
+
+          <div class="quote-panel">
+            <div class="quote-group">
+              <span class="quote-label">1. Servicio (opcional)</span>
+              <div class="chip-group" data-chip-group="service">
+                <button type="button" class="chip is-active" data-value="Levantamiento topográfico">Levantamiento topográfico</button>
+                <button type="button" class="chip" data-value="Deslinde">Deslinde</button>
+                <button type="button" class="chip" data-value="Fotogrametría con dron">Fotogrametría con dron</button>
+                <button type="button" class="chip" data-value="Control de obra / Otro">Otro servicio</button>
+              </div>
+            </div>
+
+            <div class="quote-group">
+              <span class="quote-label">2. Zona de trabajo (opcional)</span>
+              <div class="chip-group" data-chip-group="zone">
+                <button type="button" class="chip is-active" data-value="CDMX">CDMX</button>
+                <button type="button" class="chip" data-value="EDOMEX">EDOMEX</button>
+              </div>
+            </div>
+
+            <a
+              href="https://wa.me/525613019354?text=Hola%20Topograf%C3%ADa%20Zenit%2C%20me%20gustar%C3%ADa%20cotizar%20un%20servicio%20de%20Levantamiento%20topogr%C3%A1fico%20en%20CDMX."
+              id="quote-submit-btn"
+              class="btn btn-primary btn-xl btn-block"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.19 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>Cotizar por WhatsApp</span>
+            </a>
+
+            <p class="quote-preview" id="quote-preview">
+              Mensaje: “Hola Topografía Zenit, me gustaría cotizar un servicio de Levantamiento topográfico en CDMX.”
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER MINIMALISTA
+       ========================================================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo-placeholder logo-placeholder-footer" role="img" aria-label="Espacio reservado para logotipo">
+          <span class="logo-placeholder-title">LOGO</span>
+          <span class="logo-placeholder-size">160 × 44 px</span>
+        </div>
+        <p class="footer-tagline">
+          <strong>Topografía Zenit</strong> · Levantamientos topográficos, deslindes y fotogrametría
+          con dron en CDMX y Estado de México.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <a href="#inicio">Inicio</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#proyectos">Galería</a>
+        <a href="#cobertura">Cobertura</a>
+        <a href="#cotizar">Cotizar</a>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="current-year">2026</span> Topografía Zenit. Todos los derechos reservados.</span>
+        <span>WhatsApp: <span class="js-wa-display">+52 56 1301 9354</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BOTÓN FLOTANTE CONSTANTE EN ESQUINA INFERIOR DERECHA
+       Se oculta automáticamente al llegar a la sección #cotizar
+       ========================================================= -->
+  <a
+    href="https://wa.me/525613019354?text=Hola%20Topograf%C3%ADa%20Zenit%2C%20quiero%20cotizar%20un%20servicio."
+    id="floating-quote-btn"
+    class="floating-cta js-wa-link"
+    target="_blank"
+    rel="noopener noreferrer"
+    data-wa-message="Hola Topografía Zenit, quiero cotizar un servicio."
+    aria-label="Cotizar por WhatsApp"
+  >
+    <svg class="icon-wa" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42Zm-8.46 18.32h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.74.98 1-3.64-.24-.37a9.87 9.87 0 0 1-1.52-5.26c0-5.46 4.45-9.91 9.92-9.91 2.65 0 5.14 1.03 7.01 2.91a9.84 9.84 0 0 1 2.9 7.01c0 5.47-4.45 9.92-9.92 9.92Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.19 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+    </svg>
+    <span>Cotizar</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
