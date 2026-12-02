@@ -1,15 +1,19 @@
 /**
- * Topografía Zenit — Lógica ligera de la landing page
+ * Topografía Zenit — Módulo ligero siguiendo Google Modern Web Guidance
  *
- * CONFIGURACIÓN RÁPIDA:
- * Para cambiar el número de WhatsApp en toda la página,
- * modifica únicamente WHATSAPP_NUMBER y WHATSAPP_DISPLAY aquí abajo.
+ * CONFIGURACIÓN CENTRALIZADA DE WHATSAPP:
+ * Cambia WHATSAPP_NUMBER y WHATSAPP_DISPLAY aquí para actualizar toda la página.
  */
 const CONFIG = {
   WHATSAPP_NUMBER: "+525641194051",
   WHATSAPP_DISPLAY: "+52 56 4119 4051",
   DEFAULT_MESSAGE: "Hola Topografía Zenit, me gustaría solicitar una cotización.",
 };
+
+// Polyfill condicional de Popover solo si el navegador no lo soporta nativamente
+if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+  import("https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js").catch(() => {});
+}
 
 function buildWhatsAppUrl(message) {
   const cleanNumber = String(CONFIG.WHATSAPP_NUMBER).replace(/\D/g, "");
@@ -18,95 +22,135 @@ function buildWhatsAppUrl(message) {
 }
 
 /* ==========================================================================
-   1. Sincronizar todos los enlaces de WhatsApp desde CONFIG
+   1. Sincronizar enlaces y número de WhatsApp desde CONFIG
    ========================================================================== */
 function initWhatsAppLinks() {
-  const links = document.querySelectorAll(".js-wa-link");
-  links.forEach((link) => {
+  document.querySelectorAll(".js-wa-link").forEach((link) => {
     const customMsg = link.getAttribute("data-wa-message") || CONFIG.DEFAULT_MESSAGE;
     link.setAttribute("href", buildWhatsAppUrl(customMsg));
   });
 
-  const phoneLabels = document.querySelectorAll(".js-wa-display");
-  phoneLabels.forEach((el) => {
+  document.querySelectorAll(".js-wa-display").forEach((el) => {
     el.textContent = CONFIG.WHATSAPP_DISPLAY;
   });
 }
 
 /* ==========================================================================
-   2. Header con sombra al hacer scroll + menú móvil
+   2. Navegación responsiva (Modern Web Guidance: navbar)
+      Cambia entre Popover nativo y menú inline midiendo si la fila cabe.
    ========================================================================== */
-function initHeader() {
+function initResponsiveNavbar() {
   const header = document.getElementById("site-header");
-  const menuToggle = document.getElementById("menu-toggle");
-  const nav = document.getElementById("site-nav");
+  const inner = header?.querySelector(".header-inner");
+  const menu = document.getElementById("site-menu");
+  if (!header || !inner || !menu) return;
 
-  const onScroll = () => {
-    if (!header) return;
+  let lastCollapsedWidth = 0;
+
+  const syncScrollShadow = () => {
     header.classList.toggle("is-scrolled", window.scrollY > 10);
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("scroll", syncScrollShadow, { passive: true });
+  syncScrollShadow();
 
-  if (menuToggle && nav) {
-    menuToggle.addEventListener("click", () => {
-      const isOpen = nav.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
+  const updateLayout = (forceMeasure = false) => {
+    const isCurrentlyWide = header.classList.contains("is-wide");
+    const currentWidth = header.clientWidth;
 
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
+    if (!isCurrentlyWide && !forceMeasure && currentWidth <= lastCollapsedWidth) {
+      return;
+    }
+
+    const wasPopoverOpen =
+      menu.hasAttribute("popover") &&
+      typeof menu.matches === "function" &&
+      menu.matches(":popover-open");
+
+    header.classList.add("is-measuring");
+    menu.removeAttribute("popover");
+    header.classList.add("is-wide");
+
+    const fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
+
+    if (!fitsInline) {
+      header.classList.remove("is-wide");
+      menu.setAttribute("popover", "auto");
+      lastCollapsedWidth = currentWidth;
+      if (wasPopoverOpen && typeof menu.showPopover === "function") {
+        try {
+          menu.showPopover();
+        } catch {
+          // Ignorar si el navegador aún no inicializó el popover
+        }
+      }
+    } else {
+      lastCollapsedWidth = 0;
+    }
+
+    requestAnimationFrame(() => {
+      header.classList.remove("is-measuring");
     });
+  };
+
+  // Cerrar popover al elegir una sección en móvil
+  menu.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (menu.hasAttribute("popover") && typeof menu.hidePopover === "function") {
+        try {
+          menu.hidePopover();
+        } catch {
+          // Ya estaba cerrado
+        }
+      }
+    });
+  });
+
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => updateLayout(false));
+    ro.observe(header);
+    ro.observe(menu);
+  } else {
+    window.addEventListener("resize", () => updateLayout(true), { passive: true });
   }
+
+  updateLayout(true);
 }
 
 /* ==========================================================================
    3. Botón flotante "Cotizar" en esquina inferior derecha:
-      Permanece fijo y se oculta al llegar a la sección #cotizar
-      o al hacer scroll por completo hasta el final de la página.
+      Permanece fijo y se oculta con `inert` al llegar a #cotizar o al final.
    ========================================================================== */
 function initFloatingQuoteButton() {
   const floatingBtn = document.getElementById("floating-quote-btn");
   const quoteSection = document.getElementById("cotizar");
-  const footer = document.querySelector(".site-footer");
-
+  const footer = document.querySelector("footer");
   if (!floatingBtn || !quoteSection) return;
 
   let quoteInView = false;
   let footerInView = false;
 
   const updateVisibility = () => {
+    const quoteTop = quoteSection.getBoundingClientRect().top;
+    const reachedQuoteOrBelow = quoteTop < window.innerHeight - 80;
     const reachedBottom =
       window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 80;
+    const shouldHide = quoteInView || footerInView || reachedQuoteOrBelow || reachedBottom;
 
-    const shouldHide = quoteInView || footerInView || reachedBottom;
     floatingBtn.classList.toggle("is-hidden", shouldHide);
-    floatingBtn.setAttribute("aria-hidden", String(shouldHide));
-    floatingBtn.tabIndex = shouldHide ? -1 : 0;
+    floatingBtn.inert = shouldHide;
   };
 
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.target === quoteSection) {
-            quoteInView = entry.isIntersecting;
-          }
-          if (footer && entry.target === footer) {
-            footerInView = entry.isIntersecting;
-          }
+          if (entry.target === quoteSection) quoteInView = entry.isIntersecting;
+          if (footer && entry.target === footer) footerInView = entry.isIntersecting;
         });
         updateVisibility();
       },
-      {
-        root: null,
-        threshold: 0.15,
-      }
+      { threshold: 0.01 }
     );
-
     observer.observe(quoteSection);
     if (footer) observer.observe(footer);
   }
@@ -117,124 +161,189 @@ function initFloatingQuoteButton() {
 }
 
 /* ==========================================================================
-   4. Carruseles Full-Bleed Edge-to-Edge (Hero y Galería de Obras)
+   4. Carrusel nativo con CSS Scroll Snap (Modern Web Guidance: carousel)
+      - Track con scroll nativo (overflow-x: auto + scroll-snap)
+      - Pegado de extremo a extremo (sin márgenes laterales)
+      - Marcadores actualizados con rAF + estado anunciado al finalizar scroll
+      - Redirección de foco si un botón prev/next se deshabilita con foco
    ========================================================================== */
-function initStripCarousel(name) {
+function initAccessibleCarousel(name) {
   const root = document.querySelector(`[data-carousel="${name}"]`);
   if (!root) return;
 
-  const viewport = root.querySelector(".strip-viewport");
-  const track = root.querySelector(".strip-track");
-  const cards = Array.from(root.querySelectorAll(".strip-card"));
-  const dotsWrap = root.querySelector(".carousel-dots");
-  const counter = root.querySelector(".carousel-counter");
-  const controls =
-    document.querySelector(`[data-carousel-controls="${name}"]`) || root;
-  const prevBtn = controls.querySelector('[data-dir="prev"]');
-  const nextBtn = controls.querySelector('[data-dir="next"]');
+  const track = root.querySelector(".carousel-track");
+  const slides = Array.from(root.querySelectorAll(".carousel-slide"));
+  const markersNav = root.querySelector("[data-carousel-markers]");
+  const statusEl = root.querySelector("[data-carousel-status]");
+  const counterEl = root.querySelector("[data-carousel-counter]");
+  const controls = document.querySelector(`[data-carousel-controls="${name}"]`) || root;
+  const prevBtn = controls.querySelector('[data-direction="previous"]');
+  const nextBtn = controls.querySelector('[data-direction="next"]');
 
-  if (!viewport || !track || cards.length === 0) return;
+  if (!track || slides.length === 0) return;
 
-  let index = 0;
-  let dots = [];
+  const prefersReducedMotion = () =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function getMetrics() {
-    const cardWidth = cards[0].getBoundingClientRect().width;
-    const gap = parseFloat(getComputedStyle(track).gap) || 0;
-    const step = cardWidth + gap;
-    const styles = getComputedStyle(viewport);
-    const padLeft = parseFloat(styles.paddingLeft) || 0;
-    const padRight = parseFloat(styles.paddingRight) || 0;
-    const visibleWidth = viewport.clientWidth - padLeft - padRight;
-    const totalTrackWidth = cards.length * cardWidth + Math.max(0, cards.length - 1) * gap;
-    const maxOffset = Math.max(0, totalTrackWidth - visibleWidth);
-    const maxIndex = Math.min(cards.length - 1, Math.max(0, Math.ceil(maxOffset / step)));
-    return { step, maxOffset, maxIndex };
-  }
+  let settledIndex = 0;
+  let activeMarkerIndex = 0;
+  let pendingTarget = null;
+  let userInitiated = false;
+  let rafId = 0;
+  let fallbackTimer = 0;
 
-  function buildDots() {
-    if (!dotsWrap) return;
-    const { maxIndex } = getMetrics();
-    const totalPositions = maxIndex + 1;
-    dotsWrap.innerHTML = "";
-    dots = [];
-    for (let i = 0; i < totalPositions; i++) {
+  // Crear botones marcadores accesibles desde data-marker-name
+  const markers = [];
+  if (markersNav) {
+    markersNav.innerHTML = "";
+    slides.forEach((slide, i) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "carousel-dot";
-      btn.setAttribute("aria-label", `Ir a vista ${i + 1} de ${totalPositions}`);
-      btn.addEventListener("click", () => goTo(i));
-      dotsWrap.appendChild(btn);
-      dots.push(btn);
-    }
-  }
-
-  function goTo(newIndex) {
-    const { step, maxOffset, maxIndex } = getMetrics();
-    index = Math.min(Math.max(newIndex, 0), maxIndex);
-
-    const offset = Math.min(index * step, maxOffset);
-    track.style.transform = `translateX(-${offset}px)`;
-
-    dots.forEach((d, i) => {
-      d.classList.toggle("is-active", i === index);
-      d.setAttribute("aria-selected", String(i === index));
+      btn.className = "carousel-marker";
+      btn.setAttribute("aria-label", slide.dataset.markerName || `Ir a fotografía ${i + 1}`);
+      btn.addEventListener("click", () => {
+        userInitiated = true;
+        scrollToSlide(i);
+      });
+      markersNav.appendChild(btn);
+      markers.push(btn);
     });
-
-    if (counter) {
-      counter.textContent = `${index + 1} / ${maxIndex + 1}`;
-    }
-
-    if (prevBtn) prevBtn.disabled = index === 0;
-    if (nextBtn) nextBtn.disabled = index >= maxIndex;
   }
 
-  prevBtn?.addEventListener("click", () => goTo(index - 1));
-  nextBtn?.addEventListener("click", () => goTo(index + 1));
+  function getMaxScrollLeft() {
+    return Math.max(0, track.scrollWidth - track.clientWidth);
+  }
 
-  attachSwipe(
-    viewport,
-    () => goTo(index + 1),
-    () => goTo(index - 1)
-  );
+  function getSlideTargetLeft(index) {
+    const clamped = Math.min(Math.max(index, 0), slides.length - 1);
+    return Math.min(slides[clamped].offsetLeft, getMaxScrollLeft());
+  }
 
-  window.addEventListener("resize", () => {
-    buildDots();
-    goTo(index);
+  function getNearestSlideIndex() {
+    const maxScroll = getMaxScrollLeft();
+    if (maxScroll <= 2) return 0;
+    if (track.scrollLeft >= maxScroll - 4) return slides.length - 1;
+
+    let nearest = 0;
+    let bestDist = Infinity;
+    for (let i = 0; i < slides.length; i++) {
+      const target = getSlideTargetLeft(i);
+      const dist = Math.abs(track.scrollLeft - target);
+      if (dist < bestDist) {
+        bestDist = dist;
+        nearest = i;
+      }
+    }
+    return nearest;
+  }
+
+  function setActiveMarker(index) {
+    if (index === activeMarkerIndex && markers[index]?.getAttribute("aria-current") === "true") {
+      return;
+    }
+    activeMarkerIndex = index;
+    markers.forEach((btn, i) => {
+      if (i === index) btn.setAttribute("aria-current", "true");
+      else btn.removeAttribute("aria-current");
+    });
+    if (counterEl) {
+      counterEl.textContent = `${index + 1} / ${slides.length}`;
+    }
+  }
+
+  function syncButtons() {
+    const maxScroll = getMaxScrollLeft();
+    const atStart = track.scrollLeft <= 2;
+    const atEnd = track.scrollLeft >= maxScroll - 2;
+
+    if (prevBtn) {
+      const wasFocused = document.activeElement === prevBtn;
+      prevBtn.disabled = atStart;
+      if (atStart && wasFocused && nextBtn && !nextBtn.disabled) {
+        nextBtn.focus();
+      }
+    }
+    if (nextBtn) {
+      const wasFocused = document.activeElement === nextBtn;
+      nextBtn.disabled = atEnd;
+      if (atEnd && wasFocused && prevBtn && !prevBtn.disabled) {
+        prevBtn.focus();
+      }
+    }
+  }
+
+  function scrollToSlide(index) {
+    const clamped = Math.min(Math.max(index, 0), slides.length - 1);
+    pendingTarget = clamped;
+    setActiveMarker(clamped);
+    const left = getSlideTargetLeft(clamped);
+    track.scrollTo({
+      left,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  }
+
+  function handleSettled() {
+    const current = getNearestSlideIndex();
+    pendingTarget = null;
+    setActiveMarker(current);
+    syncButtons();
+
+    if (userInitiated && current !== settledIndex && statusEl) {
+      statusEl.textContent = `Fotografía ${current + 1} de ${slides.length}`;
+    }
+    settledIndex = current;
+  }
+
+  prevBtn?.addEventListener("click", () => {
+    userInitiated = true;
+    const base = pendingTarget ?? getNearestSlideIndex();
+    scrollToSlide(base - 1);
   });
 
-  buildDots();
-  goTo(0);
-}
+  nextBtn?.addEventListener("click", () => {
+    userInitiated = true;
+    const base = pendingTarget ?? getNearestSlideIndex();
+    scrollToSlide(base + 1);
+  });
 
-/* Helper de swipe táctil ligero */
-function attachSwipe(element, onSwipeLeft, onSwipeRight) {
-  if (!element) return;
-  let startX = 0;
-  let isDown = false;
+  // Actualización fluida de marcadores con rAF sin saturar durante scroll suave
+  track.addEventListener(
+    "scroll",
+    () => {
+      if (pendingTarget === null && !rafId) {
+        rafId = requestAnimationFrame(() => {
+          rafId = 0;
+          setActiveMarker(getNearestSlideIndex());
+          syncButtons();
+        });
+      }
 
-  element.addEventListener(
-    "touchstart",
-    (e) => {
-      startX = e.touches[0].clientX;
-      isDown = true;
-    },
-    { passive: true }
-  );
-
-  element.addEventListener(
-    "touchend",
-    (e) => {
-      if (!isDown) return;
-      isDown = false;
-      const diff = startX - e.changedTouches[0].clientX;
-      if (Math.abs(diff) > 45) {
-        if (diff > 0) onSwipeLeft();
-        else onSwipeRight();
+      if (!("onscrollend" in window)) {
+        clearTimeout(fallbackTimer);
+        fallbackTimer = setTimeout(handleSettled, 140);
       }
     },
     { passive: true }
   );
+
+  track.addEventListener("pointerdown", () => {
+    userInitiated = true;
+    pendingTarget = null;
+  }, { passive: true });
+
+  if ("onscrollend" in window) {
+    track.addEventListener("scrollend", handleSettled);
+  }
+
+  window.addEventListener("resize", () => {
+    syncButtons();
+    setActiveMarker(getNearestSlideIndex());
+  }, { passive: true });
+
+  // Sincronización inicial silenciosa (sin anunciar en status region)
+  setActiveMarker(0);
+  syncButtons();
 }
 
 /* ==========================================================================
@@ -245,35 +354,42 @@ function initQuoteBuilder() {
   const preview = document.getElementById("quote-preview");
   const serviceGroup = document.querySelector('[data-chip-group="service"]');
   const zoneGroup = document.querySelector('[data-chip-group="zone"]');
-
   if (!submitBtn || !serviceGroup || !zoneGroup) return;
 
   let selectedService = "Levantamiento topográfico";
   let selectedZone = "CDMX";
 
+  const activeClasses = ["bg-accent", "border-accent-bright", "text-white"];
+  const inactiveClasses = ["bg-transparent", "border-white/20", "text-[#f7f9fb]", "hover:border-white/50"];
+
+  const setGroupSelection = (group, activeChip) => {
+    group.querySelectorAll(".chip").forEach((chip) => {
+      const isActive = chip === activeChip;
+      chip.setAttribute("aria-pressed", String(isActive));
+      chip.classList.remove(...(isActive ? inactiveClasses : activeClasses));
+      chip.classList.add(...(isActive ? activeClasses : inactiveClasses));
+    });
+  };
+
   const updateQuoteLink = () => {
     const msg = `Hola Topografía Zenit, me gustaría cotizar un servicio de ${selectedService} en ${selectedZone}.`;
     submitBtn.setAttribute("href", buildWhatsAppUrl(msg));
-    if (preview) {
-      preview.textContent = `Mensaje: “${msg}”`;
-    }
+    if (preview) preview.textContent = `Mensaje: “${msg}”`;
   };
 
   serviceGroup.addEventListener("click", (e) => {
     const chip = e.target.closest(".chip");
     if (!chip) return;
-    serviceGroup.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-active"));
-    chip.classList.add("is-active");
-    selectedService = chip.getAttribute("data-value") || selectedService;
+    setGroupSelection(serviceGroup, chip);
+    selectedService = chip.dataset.value || selectedService;
     updateQuoteLink();
   });
 
   zoneGroup.addEventListener("click", (e) => {
     const chip = e.target.closest(".chip");
     if (!chip) return;
-    zoneGroup.querySelectorAll(".chip").forEach((c) => c.classList.remove("is-active"));
-    chip.classList.add("is-active");
-    selectedZone = chip.getAttribute("data-value") || selectedZone;
+    setGroupSelection(zoneGroup, chip);
+    selectedZone = chip.dataset.value || selectedZone;
     updateQuoteLink();
   });
 
@@ -283,14 +399,12 @@ function initQuoteBuilder() {
 /* ==========================================================================
    Inicialización
    ========================================================================== */
-document.addEventListener("DOMContentLoaded", () => {
-  const yearEl = document.getElementById("current-year");
-  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+const yearEl = document.getElementById("current-year");
+if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  initWhatsAppLinks();
-  initHeader();
-  initFloatingQuoteButton();
-  initStripCarousel("hero");
-  initStripCarousel("gallery");
-  initQuoteBuilder();
-});
+initWhatsAppLinks();
+initResponsiveNavbar();
+initFloatingQuoteButton();
+initAccessibleCarousel("hero");
+initAccessibleCarousel("gallery");
+initQuoteBuilder();
