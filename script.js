@@ -3,10 +3,10 @@
  *
  * CONFIGURACIÓN RÁPIDA:
  * Para cambiar el número de WhatsApp en toda la página,
- * modifica únicamente WHATSAPP_NUMBER aquí abajo (código de país + 10 dígitos, sin espacios ni "+").
+ * modifica únicamente WHATSAPP_NUMBER y WHATSAPP_DISPLAY aquí abajo.
  */
 const CONFIG = {
-  WHATSAPP_NUMBER: "+525641194051", // Temporal: +52 56 1301 9354
+  WHATSAPP_NUMBER: "+525641194051",
   WHATSAPP_DISPLAY: "+52 56 4119 4051",
   DEFAULT_MESSAGE: "Hola Topografía Zenit, me gustaría solicitar una cotización.",
 };
@@ -65,7 +65,7 @@ function initHeader() {
 
 /* ==========================================================================
    3. Botón flotante "Cotizar" en esquina inferior derecha:
-      Permanece fijo y se elimina/oculta al llegar a la sección #cotizar
+      Permanece fijo y se oculta al llegar a la sección #cotizar
       o al hacer scroll por completo hasta el final de la página.
    ========================================================================== */
 function initFloatingQuoteButton() {
@@ -117,70 +117,21 @@ function initFloatingQuoteButton() {
 }
 
 /* ==========================================================================
-   4. Carrusel Principal (Hero — 1 diapositiva visible a la vez)
+   4. Carruseles Full-Bleed Edge-to-Edge (Hero y Galería de Obras)
    ========================================================================== */
-function initHeroCarousel() {
-  const root = document.querySelector('[data-carousel="hero"]');
+function initStripCarousel(name) {
+  const root = document.querySelector(`[data-carousel="${name}"]`);
   if (!root) return;
 
-  const track = root.querySelector(".carousel-track");
-  const slides = Array.from(root.querySelectorAll(".carousel-slide"));
+  const viewport = root.querySelector(".strip-viewport");
+  const track = root.querySelector(".strip-track");
+  const cards = Array.from(root.querySelectorAll(".strip-card"));
   const dotsWrap = root.querySelector(".carousel-dots");
   const counter = root.querySelector(".carousel-counter");
-  const prevBtn = root.querySelector('[data-dir="prev"]');
-  const nextBtn = root.querySelector('[data-dir="next"]');
-
-  if (!track || slides.length === 0) return;
-
-  let index = 0;
-
-  // Crear indicadores
-  dotsWrap.innerHTML = "";
-  const dots = slides.map((_, i) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "carousel-dot";
-    btn.setAttribute("aria-label", `Ir a imagen ${i + 1}`);
-    btn.addEventListener("click", () => goTo(i));
-    dotsWrap.appendChild(btn);
-    return btn;
-  });
-
-  function goTo(newIndex) {
-    index = (newIndex + slides.length) % slides.length;
-    track.style.transform = `translateX(-${index * 100}%)`;
-    dots.forEach((d, i) => {
-      d.classList.toggle("is-active", i === index);
-      d.setAttribute("aria-selected", String(i === index));
-    });
-    if (counter) {
-      counter.textContent = `${index + 1} / ${slides.length}`;
-    }
-  }
-
-  prevBtn?.addEventListener("click", () => goTo(index - 1));
-  nextBtn?.addEventListener("click", () => goTo(index + 1));
-
-  // Soporte táctil (swipe)
-  attachSwipe(root.querySelector(".carousel-viewport"), () => goTo(index + 1), () => goTo(index - 1));
-
-  goTo(0);
-}
-
-/* ==========================================================================
-   5. Carrusel de Galería (Full-bleed edge-to-edge estilo Meta)
-   ========================================================================== */
-function initGalleryCarousel() {
-  const root = document.querySelector('[data-carousel="gallery"]');
-  if (!root) return;
-
-  const viewport = root.querySelector(".gallery-viewport");
-  const track = root.querySelector(".gallery-track");
-  const cards = Array.from(root.querySelectorAll(".gallery-card"));
-  const dotsWrap = root.querySelector(".gallery-dots");
-  const controls = document.querySelector('[data-carousel-controls="gallery"]');
-  const prevBtn = controls?.querySelector('[data-dir="prev"]');
-  const nextBtn = controls?.querySelector('[data-dir="next"]');
+  const controls =
+    document.querySelector(`[data-carousel-controls="${name}"]`) || root;
+  const prevBtn = controls.querySelector('[data-dir="prev"]');
+  const nextBtn = controls.querySelector('[data-dir="next"]');
 
   if (!viewport || !track || cards.length === 0) return;
 
@@ -202,6 +153,7 @@ function initGalleryCarousel() {
   }
 
   function buildDots() {
+    if (!dotsWrap) return;
     const { maxIndex } = getMetrics();
     const totalPositions = maxIndex + 1;
     dotsWrap.innerHTML = "";
@@ -210,7 +162,7 @@ function initGalleryCarousel() {
       const btn = document.createElement("button");
       btn.type = "button";
       btn.className = "carousel-dot";
-      btn.setAttribute("aria-label", `Ver grupo de galería ${i + 1}`);
+      btn.setAttribute("aria-label", `Ir a vista ${i + 1} de ${totalPositions}`);
       btn.addEventListener("click", () => goTo(i));
       dotsWrap.appendChild(btn);
       dots.push(btn);
@@ -228,6 +180,10 @@ function initGalleryCarousel() {
       d.classList.toggle("is-active", i === index);
       d.setAttribute("aria-selected", String(i === index));
     });
+
+    if (counter) {
+      counter.textContent = `${index + 1} / ${maxIndex + 1}`;
+    }
 
     if (prevBtn) prevBtn.disabled = index === 0;
     if (nextBtn) nextBtn.disabled = index >= maxIndex;
@@ -282,7 +238,7 @@ function attachSwipe(element, onSwipeLeft, onSwipeRight) {
 }
 
 /* ==========================================================================
-   6. Selector rápido en la sección exclusiva #cotizar
+   5. Selector rápido en la sección exclusiva #cotizar
    ========================================================================== */
 function initQuoteBuilder() {
   const submitBtn = document.getElementById("quote-submit-btn");
@@ -334,7 +290,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initWhatsAppLinks();
   initHeader();
   initFloatingQuoteButton();
-  initHeroCarousel();
-  initGalleryCarousel();
+  initStripCarousel("hero");
+  initStripCarousel("gallery");
   initQuoteBuilder();
 });

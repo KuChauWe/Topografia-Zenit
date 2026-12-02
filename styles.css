@@ -1,6 +1,6 @@
 /* ==========================================================================
    Topografía Zenit — Sistema de diseño inspirado en Meta About (meta.com/about)
-   Ligero, limpio, modular y enfocado en conversión directa a WhatsApp.
+   Adaptado a fotografía vertical real (3:4 y 9:20) y logotipo circular.
    ========================================================================== */
 
 :root {
@@ -23,11 +23,6 @@
   --accent-hover: #0055c2;
   --accent-soft: #e7f1ff;
 
-  /* Placeholders grises para imágenes y logo */
-  --placeholder-bg: #e2e7ed;
-  --placeholder-border: #b8c2cc;
-  --placeholder-text: #4c5d6b;
-
   /* Bordes y sombras */
   --border-subtle: #e3e8ee;
   --shadow-sm: 0 2px 10px rgba(28, 43, 51, 0.05);
@@ -37,7 +32,7 @@
   /* Radios y espaciado */
   --radius-sm: 12px;
   --radius-md: 20px;
-  --radius-lg: 28px;
+  --radius-lg: 26px;
   --radius-pill: 999px;
 
   --container-max: 1180px;
@@ -172,6 +167,7 @@ img {
   border-radius: var(--radius-pill);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
   white-space: nowrap;
+  max-width: 100%;
 }
 
 .btn:focus-visible,
@@ -232,14 +228,14 @@ img {
 }
 
 /* ==========================================================================
-   Header / Navegación
+   Header / Navegación + Logotipo circular oficial
    ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 800;
   height: var(--header-height);
-  background-color: rgba(255, 255, 255, 0.92);
+  background-color: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
@@ -264,35 +260,28 @@ img {
   align-items: center;
   gap: 12px;
   flex-shrink: 0;
+  min-width: 0;
 }
 
-/* Espacio claro para el logo */
-.logo-placeholder {
-  width: 160px;
-  height: 44px;
-  border-radius: 10px;
-  background-color: var(--placeholder-bg);
-  border: 1.5px dashed var(--placeholder-border);
+.brand-logo {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(28, 43, 51, 0.14);
+}
+
+.footer-logo {
+  width: 56px;
+  height: 56px;
+}
+
+.brand-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1.1;
-  color: var(--placeholder-text);
-  flex-shrink: 0;
-}
-
-.logo-placeholder-title {
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.logo-placeholder-size {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  margin-top: 2px;
+  line-height: 1.15;
+  min-width: 0;
 }
 
 .brand-name {
@@ -301,6 +290,14 @@ img {
   font-size: 1.0625rem;
   letter-spacing: -0.02em;
   color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.brand-sub {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 0.01em;
 }
 
 .site-nav {
@@ -324,6 +321,7 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .menu-toggle {
@@ -353,7 +351,7 @@ img {
    Hero Section
    ========================================================================== */
 .hero {
-  padding-top: 64px;
+  padding-top: 60px;
   padding-bottom: 84px;
 }
 
@@ -377,16 +375,16 @@ img {
 }
 
 .hero-title {
-  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   margin-bottom: 20px;
 }
 
 .hero-subtitle {
-  font-size: clamp(1.0625rem, 1.8vw, 1.25rem);
+  font-size: clamp(1.03rem, 1.8vw, 1.22rem);
   color: var(--text-secondary);
-  max-width: 640px;
+  max-width: 650px;
   margin: 0 auto 32px;
 }
 
@@ -399,123 +397,160 @@ img {
 }
 
 /* ==========================================================================
-   Placeholders grises para imágenes (Muestran tamaño y relación de aspecto)
+   Fotografía real (Proporciones optimizadas para 3:4 y 9:20)
    ========================================================================== */
-.img-placeholder {
+.media-frame {
   position: relative;
   width: 100%;
-  background-color: var(--placeholder-bg);
-  border: 1px solid rgba(28, 43, 51, 0.08);
-  border-radius: var(--radius-lg);
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  border-radius: var(--radius-md);
+  background-color: #dce3eb;
 }
 
-/* Carrusel Hero: de extremo a extremo sin bordes laterales */
-.img-placeholder-bleed {
-  border: none;
-  border-radius: 0;
-  background: linear-gradient(180deg, #e5eaf0 0%, #dce3eb 100%);
+.ratio-3x4 {
+  aspect-ratio: 3 / 4;
 }
 
-/* Galería: recuadro gris limpio sin bordes laterales punteados */
-.img-placeholder-clean {
-  border: none;
-  border-radius: 20px;
-  background: linear-gradient(180deg, #e5eaf0 0%, #dce3eb 100%);
+.ratio-4x5 {
+  aspect-ratio: 4 / 5;
 }
 
-.hero-media {
-  aspect-ratio: 16 / 9;
-  max-height: 76vh;
-  min-height: 300px;
-}
-
-.ratio-16x9 {
-  aspect-ratio: 16 / 9;
-}
-
-.ratio-4x3 {
-  aspect-ratio: 4 / 3;
-}
-
-.placeholder-inner {
-  text-align: center;
-  padding: 24px;
-  color: var(--placeholder-text);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  max-width: 100%;
-}
-
-.placeholder-icon {
-  width: 40px;
-  height: 40px;
-  color: #7c8d9e;
-}
-
-.placeholder-label {
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--text-primary);
-}
-
-.placeholder-dims {
-  display: inline-block;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--placeholder-text);
-  background-color: rgba(255, 255, 255, 0.72);
-  padding: 4px 12px;
-  border-radius: var(--radius-pill);
-}
-
-/* Clase lista para cuando se reemplacen los recuadros por imágenes reales */
 .media-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: inherit;
+  object-position: center center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pos-center-28 {
+  object-position: center 28%;
+}
+
+.pos-center-35 {
+  object-position: center 35%;
+}
+
+.pos-center-38 {
+  object-position: center 38%;
+}
+
+.pos-center-45 {
+  object-position: center 45%;
+}
+
+.pos-center-50 {
+  object-position: center 50%;
+}
+
+.media-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 56px 22px 22px;
+  background: linear-gradient(180deg, rgba(16, 26, 33, 0) 0%, rgba(16, 26, 33, 0.82) 100%);
+  color: #ffffff;
+}
+
+.media-overlay-subtle {
+  padding: 48px 22px 20px;
+  background: linear-gradient(180deg, rgba(16, 26, 33, 0) 0%, rgba(16, 26, 33, 0.76) 100%);
+}
+
+.overlay-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8cc9ff;
+  margin-bottom: 6px;
+}
+
+.overlay-title {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #ffffff;
 }
 
 /* ==========================================================================
-   Carruseles (Hero full-bleed + Galería edge-to-edge estilo Meta)
+   Carruseles Edge-to-Edge sin bordes laterales (Estilo Meta)
    ========================================================================== */
 .carousel {
   width: 100%;
   max-width: 100%;
 }
 
-.carousel-viewport {
-  overflow: hidden;
+.strip-viewport {
   width: 100%;
+  overflow: hidden;
+  padding-inline: max(24px, calc((100vw - var(--container-max)) / 2 + 24px));
 }
 
-.hero-carousel .carousel-viewport {
-  border-radius: 0;
-}
-
-.carousel-track {
+.strip-track {
   display: flex;
+  gap: 24px;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
 
-.carousel-slide {
-  flex: 0 0 100%;
-  min-width: 100%;
+.strip-card {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  min-width: 0;
+}
+
+/* Tarjetas del carrusel Hero (3:4 editorial) */
+.hero-card {
+  flex: 0 0 385px;
+  min-width: 385px;
+}
+
+.hero-card .media-frame {
+  border-radius: 24px;
+}
+
+.hero-card:hover .media-img,
+.gallery-card:hover .media-img,
+.service-card:hover .media-img {
+  transform: scale(1.03);
+}
+
+/* Tarjetas del carrusel Galería */
+.gallery-card {
+  flex: 0 0 360px;
+  min-width: 360px;
+}
+
+.gallery-card .media-frame {
+  border-radius: 22px;
+}
+
+.gallery-caption {
+  padding: 14px 4px 2px;
+}
+
+.caption-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--accent-start);
+  margin-bottom: 4px;
+}
+
+.gallery-caption p {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text-primary);
 }
 
 .carousel-controls {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 20px;
+  margin-top: 22px;
   gap: 16px;
 }
 
@@ -578,16 +613,21 @@ img {
 }
 
 .carousel-btn:disabled {
-  opacity: 0.4;
+  opacity: 0.38;
   cursor: not-allowed;
   transform: none;
+}
+
+.gallery-dots {
+  margin-top: 26px;
+  justify-content: center;
 }
 
 /* ==========================================================================
    Sección Misión / Propuesta de valor
    ========================================================================== */
 .mission-inner {
-  max-width: 860px;
+  max-width: 880px;
   margin: 0 auto;
   text-align: center;
 }
@@ -609,6 +649,7 @@ img {
   border-radius: var(--radius-md);
   padding: 24px 20px;
   text-align: left;
+  min-width: 0;
 }
 
 .highlight-value {
@@ -627,7 +668,7 @@ img {
 }
 
 /* ==========================================================================
-   Sección Servicios (Grid 2x2 estilo Meta)
+   Sección Servicios (Grid 2x2 + banda de fotogrametría con dron)
    ========================================================================== */
 .services-grid {
   display: grid;
@@ -638,9 +679,10 @@ img {
 .service-card {
   background-color: var(--bg-soft);
   border-radius: var(--radius-lg);
-  padding: 20px;
+  padding: 18px;
   display: flex;
   flex-direction: column;
+  min-width: 0;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -650,7 +692,8 @@ img {
 }
 
 .card-media {
-  border-radius: var(--radius-md);
+  border-radius: 18px;
+  max-height: 440px;
 }
 
 .service-body {
@@ -661,7 +704,7 @@ img {
 }
 
 .service-body h3 {
-  font-size: 1.375rem;
+  font-size: 1.35rem;
   font-weight: 600;
   margin-bottom: 10px;
 }
@@ -687,52 +730,30 @@ img {
   text-decoration: underline;
 }
 
-/* ==========================================================================
-   Carrusel Galería Edge-to-Edge (Sin bordes laterales, estilo Meta)
-   ========================================================================== */
-.gallery-viewport {
-  width: 100%;
-  overflow: hidden;
-  padding-inline: max(24px, calc((100vw - var(--container-max)) / 2 + 24px));
+.drone-callout {
+  margin-top: 32px;
+  padding: 32px 36px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
 }
 
-.gallery-track {
-  gap: 24px;
+.drone-callout-copy {
+  max-width: 680px;
 }
 
-.gallery-card {
-  flex: 0 0 380px;
-  min-width: 380px;
-  background-color: transparent;
-  border: none;
-  padding: 0;
+.drone-callout-copy h3 {
+  font-size: 1.45rem;
+  margin-bottom: 8px;
 }
 
-.gallery-card .img-placeholder {
-  border-radius: 22px;
-}
-
-.gallery-caption {
-  padding: 14px 4px 2px;
-}
-
-.caption-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent-start);
-  margin-bottom: 4px;
-}
-
-.gallery-caption p {
-  font-size: 0.9375rem;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-
-.gallery-dots {
-  margin-top: 28px;
-  justify-content: center;
+.drone-callout-copy p {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
 }
 
 /* ==========================================================================
@@ -740,9 +761,21 @@ img {
    ========================================================================== */
 .split-layout {
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1.08fr 0.92fr;
   align-items: center;
   gap: 56px;
+}
+
+.split-content,
+.split-media,
+.quote-copy,
+.quote-panel {
+  min-width: 0;
+}
+
+.coverage-frame {
+  border-radius: var(--radius-lg);
+  max-height: 540px;
 }
 
 .process-list {
@@ -836,15 +869,6 @@ img {
   flex-wrap: wrap;
   gap: 12px;
   align-items: center;
-}
-
-.split-content,
-.split-media,
-.quote-copy,
-.quote-panel,
-.service-card,
-.highlight-pill {
-  min-width: 0;
 }
 
 .meta-badge,
@@ -941,13 +965,13 @@ img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+  gap: 16px;
 }
 
 .footer-tagline {
   color: var(--text-secondary);
   font-size: 0.9375rem;
-  max-width: 520px;
+  max-width: 540px;
 }
 
 .footer-links {
@@ -1001,7 +1025,6 @@ img {
   box-shadow: 0 14px 34px rgba(0, 100, 224, 0.42);
 }
 
-/* Estado oculto cuando el usuario llega al final / sección exclusiva #cotizar */
 .floating-cta.is-hidden {
   opacity: 0;
   transform: translateY(20px) scale(0.95);
@@ -1010,7 +1033,7 @@ img {
 }
 
 /* ==========================================================================
-   Responsive
+   Responsive (Desktop -> Tablet -> iPhone 16 / Móvil estrecho)
    ========================================================================== */
 @media (max-width: 980px) {
   .highlights-row {
@@ -1021,9 +1044,20 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .gallery-card {
+  .hero-card {
     flex: 0 0 340px;
     min-width: 340px;
+  }
+
+  .gallery-card {
+    flex: 0 0 320px;
+    min-width: 320px;
+  }
+
+  .drone-callout {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 28px 24px;
   }
 
   .split-layout,
@@ -1083,49 +1117,36 @@ img {
     margin-bottom: 32px;
   }
 
-  .hero-media {
-    aspect-ratio: 4 / 3;
-    min-height: 260px;
-  }
-
   .header-inner {
     gap: 8px;
   }
 
   .brand {
-    gap: 8px;
-    min-width: 0;
+    gap: 9px;
     flex-shrink: 1;
   }
 
-  .logo-placeholder {
-    width: 78px;
-    height: 34px;
-    border-radius: 8px;
-  }
-
-  .logo-placeholder-title {
-    font-size: 0.65rem;
-  }
-
-  .logo-placeholder-size {
-    font-size: 0.56rem;
+  .brand-logo {
+    width: 38px;
+    height: 38px;
   }
 
   .brand-name {
-    font-size: 0.875rem;
-    white-space: nowrap;
+    font-size: 0.94rem;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
+  .brand-sub {
+    display: none;
+  }
+
   .header-actions {
     gap: 6px;
-    flex-shrink: 0;
   }
 
   .site-header .btn-sm {
-    padding: 8px 12px;
+    padding: 8px 13px;
     font-size: 0.8125rem;
     gap: 5px;
   }
@@ -1146,22 +1167,33 @@ img {
     margin-bottom: 24px;
   }
 
-  .gallery-viewport {
+  .strip-viewport {
     padding-inline: 16px;
   }
 
-  .gallery-track {
+  .strip-track {
     gap: 14px;
   }
 
-  /* Estilo Meta móvil: la tarjeta principal ocupa 82% y la siguiente asoma por el borde sin cortes */
+  /* Estilo Meta móvil: tarjeta vertical protagonista + siguiente asomando sin bordes */
+  .hero-card,
   .gallery-card {
     flex: 0 0 82vw;
     min-width: 82vw;
   }
 
-  .gallery-card .img-placeholder {
-    border-radius: 18px;
+  .hero-card .media-frame,
+  .gallery-card .media-frame {
+    border-radius: 20px;
+    max-height: 64vh;
+  }
+
+  .card-media {
+    max-height: 400px;
+  }
+
+  .coverage-frame {
+    max-height: 440px;
   }
 
   .quote-section {
@@ -1186,15 +1218,13 @@ img {
   }
 }
 
-/* Teléfonos muy estrechos (320px - 360px) */
-@media (max-width: 374px) {
+@media (max-width: 350px) {
   .brand-name {
-    display: none;
+    font-size: 0.84rem;
   }
 
-  .logo-placeholder {
-    width: 96px;
-    height: 36px;
+  .site-header .btn-sm {
+    padding: 7px 10px;
   }
 }
 
