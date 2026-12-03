@@ -2,8 +2,8 @@
 
 Landing page ligera para **Topografía Zenit (Ingeniería Topográfica)** con cobertura en **CDMX y Estado de México**, construida con **Tailwind CSS v4** y buenas prácticas de **Google Modern Web Guidance**.
 
-- **Sitio en Cloudflare Pages:** https://topografia-zenit.pages.dev
-- **Sitio en GitHub Pages:** https://kuchauwe.github.io/Topografia-Zenit/
+- **Sitio oficial:** https://zenittopografiacdmx.com.mx
+- **Alias Cloudflare Pages:** https://topografia-zenit.pages.dev
 
 ## Estructura del proyecto
 - `index.html` — Estructura semántica accesible (skip link, landmarks, navegación con Popover nativo, prioridad de imágenes LCP con `fetchpriority`, carruseles nativos con scroll-snap y cotización directa a WhatsApp).
