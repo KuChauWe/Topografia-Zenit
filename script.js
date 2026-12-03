@@ -5,8 +5,9 @@
  * Cambia WHATSAPP_NUMBER y WHATSAPP_DISPLAY aquí para actualizar toda la página.
  */
 const CONFIG = {
-  WHATSAPP_NUMBER: "+525641194051",
-  WHATSAPP_DISPLAY: "+52 56 4119 4051",
+  WHATSAPP_NUMBER: "+525644737940",
+  WHATSAPP_DISPLAY: "+52 56 4473 7940",
+  CONTACT_EMAIL: "zenittopografia905@gmail.com",
   DEFAULT_MESSAGE: "Hola Topografía Zenit, me gustaría solicitar una cotización.",
 };
 
@@ -32,6 +33,14 @@ function initWhatsAppLinks() {
 
   document.querySelectorAll(".js-wa-display").forEach((el) => {
     el.textContent = CONFIG.WHATSAPP_DISPLAY;
+  });
+
+  document.querySelectorAll(".js-email-link").forEach((link) => {
+    link.setAttribute("href", `mailto:${CONFIG.CONTACT_EMAIL}`);
+  });
+
+  document.querySelectorAll(".js-email-display").forEach((el) => {
+    el.textContent = CONFIG.CONTACT_EMAIL;
   });
 }
 

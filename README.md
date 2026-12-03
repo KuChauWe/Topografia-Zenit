@@ -2,7 +2,8 @@
 
 Landing page ligera para **Topografía Zenit (Ingeniería Topográfica)** con cobertura en **CDMX y Estado de México**, construida con **Tailwind CSS v4** y buenas prácticas de **Google Modern Web Guidance**.
 
-- **Sitio publicado (GitHub Pages):** https://kuchauwe.github.io/Topografia-Zenit/
+- **Sitio en Cloudflare Pages:** https://topografia-zenit.pages.dev
+- **Sitio en GitHub Pages:** https://kuchauwe.github.io/Topografia-Zenit/
 
 ## Estructura del proyecto
 - `index.html` — Estructura semántica accesible (skip link, landmarks, navegación con Popover nativo, prioridad de imágenes LCP con `fetchpriority`, carruseles nativos con scroll-snap y cotización directa a WhatsApp).
@@ -18,13 +19,14 @@ Con el binario CLI de Tailwind CSS v4 (instalado en `C:\Users\hugog\Downloads\ta
 C:\Users\hugog\Downloads\tailwindcss-v4\tailwindcss.exe -i src/input.css -o styles.css --minify
 ```
 
-## Cómo actualizar el número de WhatsApp
-Abre `script.js` y modifica `WHATSAPP_NUMBER` y `WHATSAPP_DISPLAY`:
+## Cómo actualizar el número de WhatsApp o correo
+Abre `script.js` y modifica `WHATSAPP_NUMBER`, `WHATSAPP_DISPLAY` y `CONTACT_EMAIL`:
 
 ```js
 const CONFIG = {
-  WHATSAPP_NUMBER: "+525641194051",
-  WHATSAPP_DISPLAY: "+52 56 4119 4051",
+  WHATSAPP_NUMBER: "+525644737940",
+  WHATSAPP_DISPLAY: "+52 56 4473 7940",
+  CONTACT_EMAIL: "zenittopografia905@gmail.com",
   DEFAULT_MESSAGE: "Hola Topografía Zenit, me gustaría solicitar una cotización.",
 };
 ```
