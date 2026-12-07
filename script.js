@@ -170,11 +170,8 @@ function initFloatingQuoteButton() {
 }
 
 /* ==========================================================================
-   4. Carrusel nativo con CSS Scroll Snap (Modern Web Guidance: carousel)
-      - Track con scroll nativo (overflow-x: auto + scroll-snap)
-      - Pegado de extremo a extremo (sin márgenes laterales)
-      - Marcadores actualizados con rAF + estado anunciado al finalizar scroll
-      - Redirección de foco si un botón prev/next se deshabilita con foco
+   4. Carrusel nativo con CSS Scroll Snap (Móvil) + Barra deslizable y avance
+      continuo por píxeles (Escritorio >= 1024px)
    ========================================================================== */
 function initAccessibleCarousel(name) {
   const root = document.querySelector(`[data-carousel="${name}"]`);
@@ -183,6 +180,7 @@ function initAccessibleCarousel(name) {
   const track = root.querySelector(".carousel-track");
   const slides = Array.from(root.querySelectorAll(".carousel-slide"));
   const markersNav = root.querySelector("[data-carousel-markers]");
+  const scrubber = root.querySelector("[data-carousel-scrubber]");
   const statusEl = root.querySelector("[data-carousel-status]");
   const counterEl = root.querySelector("[data-carousel-counter]");
   const controls = document.querySelector(`[data-carousel-controls="${name}"]`) || root;
@@ -191,6 +189,7 @@ function initAccessibleCarousel(name) {
 
   if (!track || slides.length === 0) return;
 
+  const isDesktop = () => window.matchMedia("(min-width: 1024px)").matches;
   const prefersReducedMotion = () =>
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -200,8 +199,14 @@ function initAccessibleCarousel(name) {
   let userInitiated = false;
   let rafId = 0;
   let fallbackTimer = 0;
+  let isScrubbing = false;
 
-  // Crear botones marcadores accesibles desde data-marker-name
+  // Estado de avance continuo al mantener presionadas las flechas en escritorio
+  let holdTimeout = 0;
+  let holdRaf = 0;
+  let didContinuousHold = false;
+
+  // Crear botones marcadores accesibles desde data-marker-name (móvil/tablet)
   const markers = [];
   if (markersNav) {
     markersNav.innerHTML = "";
@@ -221,6 +226,12 @@ function initAccessibleCarousel(name) {
 
   function getMaxScrollLeft() {
     return Math.max(0, track.scrollWidth - track.clientWidth);
+  }
+
+  function getDesktopPixelStep() {
+    const firstWidth = slides[0]?.getBoundingClientRect().width || 360;
+    const gap = parseFloat(getComputedStyle(track).gap) || 6;
+    return Math.round(firstWidth + gap);
   }
 
   function getSlideTargetLeft(index) {
@@ -244,6 +255,17 @@ function initAccessibleCarousel(name) {
       }
     }
     return nearest;
+  }
+
+  function syncScrubber() {
+    if (!scrubber) return;
+    const maxScroll = getMaxScrollLeft();
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, track.scrollLeft / maxScroll)) : 0;
+    if (!isScrubbing) {
+      scrubber.value = String(Math.round(ratio * 1000));
+    }
+    scrubber.style.setProperty("--progress", `${(ratio * 100).toFixed(2)}%`);
+    scrubber.disabled = maxScroll <= 2;
   }
 
   function setActiveMarker(index) {
@@ -292,10 +314,115 @@ function initAccessibleCarousel(name) {
     });
   }
 
+  function stepByPixels(direction) {
+    const maxScroll = getMaxScrollLeft();
+    const step = getDesktopPixelStep();
+    const target = Math.min(maxScroll, Math.max(0, track.scrollLeft + direction * step));
+    pendingTarget = null;
+    track.scrollTo({
+      left: target,
+      behavior: prefersReducedMotion() ? "auto" : "smooth",
+    });
+  }
+
+  function stopContinuousHold() {
+    clearTimeout(holdTimeout);
+    holdTimeout = 0;
+    if (holdRaf) {
+      cancelAnimationFrame(holdRaf);
+      holdRaf = 0;
+    }
+    track.style.scrollBehavior = "";
+  }
+
+  function bindArrowButton(btn, direction) {
+    if (!btn) return;
+
+    btn.addEventListener("pointerdown", (e) => {
+      if (!isDesktop() || e.button !== 0 || btn.disabled) return;
+      didContinuousHold = false;
+      holdTimeout = setTimeout(() => {
+        didContinuousHold = true;
+        userInitiated = true;
+        track.style.scrollBehavior = "auto";
+        let lastTs = performance.now();
+        const speedPxPerSec = 620;
+
+        const tick = (now) => {
+          const dt = Math.min(0.05, (now - lastTs) / 1000);
+          lastTs = now;
+          const maxScroll = getMaxScrollLeft();
+          const nextLeft = Math.min(maxScroll, Math.max(0, track.scrollLeft + direction * speedPxPerSec * dt));
+          track.scrollLeft = nextLeft;
+          syncScrubber();
+          syncButtons();
+
+          if ((direction < 0 && nextLeft <= 0) || (direction > 0 && nextLeft >= maxScroll)) {
+            stopContinuousHold();
+            return;
+          }
+          holdRaf = requestAnimationFrame(tick);
+        };
+        holdRaf = requestAnimationFrame(tick);
+      }, 220);
+    });
+
+    ["pointerup", "pointerleave", "pointercancel"].forEach((evt) => {
+      btn.addEventListener(evt, stopContinuousHold);
+    });
+
+    btn.addEventListener("click", () => {
+      if (didContinuousHold) {
+        didContinuousHold = false;
+        return;
+      }
+      userInitiated = true;
+      if (isDesktop()) {
+        stepByPixels(direction);
+      } else {
+        const base = pendingTarget ?? getNearestSlideIndex();
+        scrollToSlide(base + direction);
+      }
+    });
+  }
+
+  bindArrowButton(prevBtn, -1);
+  bindArrowButton(nextBtn, 1);
+
+  // Barra deslizable interactiva en escritorio (arrastre continuo píxel a píxel)
+  if (scrubber) {
+    scrubber.addEventListener("pointerdown", () => {
+      isScrubbing = true;
+      userInitiated = true;
+      pendingTarget = null;
+      track.style.scrollBehavior = "auto";
+    });
+
+    scrubber.addEventListener("input", () => {
+      const maxScroll = getMaxScrollLeft();
+      const ratio = Number(scrubber.value) / 1000;
+      track.scrollLeft = ratio * maxScroll;
+      scrubber.style.setProperty("--progress", `${(ratio * 100).toFixed(2)}%`);
+      syncButtons();
+    });
+
+    const endScrub = () => {
+      if (!isScrubbing) return;
+      isScrubbing = false;
+      track.style.scrollBehavior = "";
+      syncScrubber();
+      syncButtons();
+    };
+
+    scrubber.addEventListener("pointerup", endScrub);
+    scrubber.addEventListener("change", endScrub);
+  }
+
   function handleSettled() {
     const current = getNearestSlideIndex();
     pendingTarget = null;
     setActiveMarker(current);
+    syncScrubber();
     syncButtons();
 
     if (userInitiated && current !== settledIndex && statusEl) {
@@ -304,19 +431,7 @@ function initAccessibleCarousel(name) {
     settledIndex = current;
   }
 
-  prevBtn?.addEventListener("click", () => {
-    userInitiated = true;
-    const base = pendingTarget ?? getNearestSlideIndex();
-    scrollToSlide(base - 1);
-  });
-
-  nextBtn?.addEventListener("click", () => {
-    userInitiated = true;
-    const base = pendingTarget ?? getNearestSlideIndex();
-    scrollToSlide(base + 1);
-  });
-
-  // Actualización fluida de marcadores con rAF sin saturar durante scroll suave
+  // Actualización fluida de marcadores y barra con rAF
   track.addEventListener(
     "scroll",
     () => {
@@ -324,8 +439,11 @@ function initAccessibleCarousel(name) {
         rafId = requestAnimationFrame(() => {
           rafId = 0;
           setActiveMarker(getNearestSlideIndex());
+          syncScrubber();
           syncButtons();
         });
+      } else if (!isScrubbing) {
+        syncScrubber();
       }
 
       if (!("onscrollend" in window)) {
@@ -346,12 +464,15 @@ function initAccessibleCarousel(name) {
   }
 
   window.addEventListener("resize", () => {
+    stopContinuousHold();
+    syncScrubber();
     syncButtons();
     setActiveMarker(getNearestSlideIndex());
   }, { passive: true });
 
-  // Sincronización inicial silenciosa (sin anunciar en status region)
+  // Sincronización inicial silenciosa
   setActiveMarker(0);
+  syncScrubber();
   syncButtons();
 }
 

@@ -10,7 +10,7 @@ Landing page ligera para **Topografía Zenit (Ingeniería Topográfica)** con co
 - `src/input.css` — Fuente de estilos en **Tailwind CSS v4** (`@import "tailwindcss";` y `@theme`).
 - `styles.css` — Hoja de estilos minificada generada con Tailwind CSS v4 CLI para carga inmediata en GitHub Pages.
 - `script.js` — Módulo ES (`type="module"`) para enlaces de WhatsApp, barra de navegación responsiva, carruseles accesibles y ocultamiento con `inert` del botón flotante en `#cotizar`.
-- `images/` — Logotipo (`logo.jpg`) y fotografías reales de obra (`img1.jpeg` – `img12.jpeg`).
+- `images/` — Logotipo (`newlogo.jpeg`) y fotografías reales de obra (`img1.jpeg` – `img12.jpeg`).
 
 ## Cómo compilar Tailwind CSS v4 tras editar estilos o clases
 Con el binario CLI de Tailwind CSS v4 (instalado en `C:\Users\hugog\Downloads\tailwindcss-v4\tailwindcss.exe`):

@@ -16,7 +16,7 @@
   <meta property="og:description" content="Levantamientos topográficos, control de obra, terracerías, deslindes y fotogrametría con dron en CDMX y Estado de México. Cotiza directo por WhatsApp." />
   <meta property="og:url" content="https://zenittopografiacdmx.com.mx/" />
   <meta property="og:image" content="https://zenittopografiacdmx.com.mx/images/img1.jpeg" />
-  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="images/newlogo.jpeg" />
 
   <!-- Tipografía ligera inspirada en Optimistic (Meta): Plus Jakarta Sans + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -39,7 +39,7 @@
     <div class="header-inner mx-auto flex h-full w-full max-w-[1180px] items-center justify-between gap-2 px-4 md:gap-5 md:px-6">
       <a href="#inicio" class="flex min-w-0 shrink items-center gap-2.5 md:shrink-0 md:gap-3" aria-label="Topografía Zenit - Inicio">
         <img
-          src="images/logo.jpg"
+          src="images/newlogo.jpeg"
           alt="Emblema Topografía Zenit"
           class="size-[38px] shrink-0 rounded-full object-cover shadow-sm md:size-[46px]"
           width="46"
@@ -117,7 +117,7 @@
       <div class="mx-auto w-full max-w-[1180px] px-4 md:px-6">
         <div class="mx-auto mb-8 max-w-[820px] text-center md:mb-12">
           <div class="mb-5 inline-flex items-center rounded-full bg-accent-soft px-3.5 py-1.5 text-[0.8125rem] font-semibold text-accent">
-            Ingeniería Topográfica · CDMX y Estado de México
+            Ingeniería Topográfica y Fotogramétrica · CDMX y Estado de México
           </div>
           <h1
             id="contenido-principal"
@@ -285,10 +285,26 @@
 
         <p class="sr-only" data-carousel-status role="status" aria-live="polite"></p>
 
-        <div class="mx-auto mt-5 flex w-full max-w-[1180px] items-center justify-between gap-4 px-4 md:px-6">
-          <nav class="flex items-center gap-0.5" data-carousel-markers aria-label="Elegir fotografía destacada"></nav>
-          <div class="flex items-center gap-2.5" data-carousel-controls="hero">
-            <span class="mr-1 text-sm font-semibold text-ink-muted" data-carousel-counter>1 / 4</span>
+        <div class="mx-auto mt-5 flex w-full max-w-[1180px] items-center justify-between gap-4 px-4 md:px-6 lg:gap-6">
+          <!-- Móvil / Tablet: marcadores por puntos -->
+          <nav class="flex items-center gap-0.5 lg:hidden" data-carousel-markers aria-label="Elegir fotografía destacada"></nav>
+
+          <!-- Escritorio exclusivamente: barra deslizable continua -->
+          <div class="hidden flex-1 items-center lg:flex">
+            <input
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+              class="carousel-scrubber"
+              data-carousel-scrubber
+              aria-label="Deslizar fotografías destacadas"
+            />
+          </div>
+
+          <div class="flex shrink-0 items-center gap-2.5" data-carousel-controls="hero">
+            <span class="mr-1 text-sm font-semibold text-ink-muted lg:hidden" data-carousel-counter>1 / 4</span>
             <button
               type="button"
               data-direction="previous"
@@ -715,8 +731,23 @@
 
         <p class="sr-only" data-carousel-status role="status" aria-live="polite"></p>
 
-        <div class="mx-auto mt-6 flex w-full max-w-[1180px] justify-center px-4 md:px-6">
-          <nav class="flex items-center gap-0.5" data-carousel-markers aria-label="Elegir fotografía de obras"></nav>
+        <div class="mx-auto mt-6 flex w-full max-w-[1180px] items-center justify-center gap-6 px-4 md:px-6">
+          <!-- Móvil / Tablet: marcadores por puntos -->
+          <nav class="flex items-center gap-0.5 lg:hidden" data-carousel-markers aria-label="Elegir fotografía de obras"></nav>
+
+          <!-- Escritorio exclusivamente: barra deslizable continua -->
+          <div class="hidden w-full items-center lg:flex">
+            <input
+              type="range"
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+              class="carousel-scrubber"
+              data-carousel-scrubber
+              aria-label="Deslizar galería de obras en campo"
+            />
+          </div>
         </div>
       </div>
     </section>
@@ -912,7 +943,7 @@
     <div class="mx-auto flex w-full max-w-[1180px] flex-col gap-7 px-4 md:px-6">
       <div class="flex flex-wrap items-center gap-4">
         <img
-          src="images/logo.jpg"
+          src="images/newlogo.jpeg"
           alt="Emblema Topografía Zenit"
           class="size-14 shrink-0 rounded-full object-cover shadow-sm"
           width="56"

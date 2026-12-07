@@ -240,9 +240,86 @@
     }
   }
 
+  /* En escritorio: desplazamiento libre continuo (sin forzar snap al arrastrar la barra o mantener flechas) */
+  @media (min-width: 1024px) {
+    .carousel-track {
+      scroll-snap-type: none;
+    }
+  }
+
   .carousel-slide {
     scroll-snap-align: start;
     scroll-snap-stop: normal;
+  }
+
+  /* Barra deslizable horizontal exclusiva para escritorio */
+  .carousel-scrubber {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 100%;
+    block-size: 28px;
+    background: transparent;
+    cursor: pointer;
+    touch-action: manipulation;
+    --progress: 0%;
+  }
+
+  .carousel-scrubber::-webkit-slider-runnable-track {
+    block-size: 6px;
+    border-radius: 9999px;
+    background: linear-gradient(
+      to right,
+      var(--color-accent) 0%,
+      var(--color-accent) var(--progress),
+      #d4dde7 var(--progress),
+      #d4dde7 100%
+    );
+  }
+
+  .carousel-scrubber::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    inline-size: 36px;
+    block-size: 14px;
+    margin-block-start: -4px;
+    border-radius: 9999px;
+    border: 2px solid #ffffff;
+    background-color: var(--color-accent);
+    box-shadow: 0 2px 8px rgba(0, 100, 224, 0.35);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .carousel-scrubber:hover::-webkit-slider-thumb {
+    background-color: var(--color-accent-hover);
+    transform: scaleY(1.1);
+  }
+
+  .carousel-scrubber::-moz-range-track {
+    block-size: 6px;
+    border-radius: 9999px;
+    background-color: #d4dde7;
+  }
+
+  .carousel-scrubber::-moz-range-progress {
+    block-size: 6px;
+    border-radius: 9999px;
+    background-color: var(--color-accent);
+  }
+
+  .carousel-scrubber::-moz-range-thumb {
+    inline-size: 36px;
+    block-size: 14px;
+    border-radius: 9999px;
+    border: 2px solid #ffffff;
+    background-color: var(--color-accent);
+    box-shadow: 0 2px 8px rgba(0, 100, 224, 0.35);
+    transition: transform 0.15s ease, background-color 0.15s ease;
+  }
+
+  .carousel-scrubber:focus-visible {
+    outline: 3px solid var(--color-accent-bright);
+    outline-offset: 2px;
+    border-radius: 9999px;
   }
 
   /* Marcadores accesibles (WCAG 2.5.8 target >= 24x24px + indicador no solo por color) */
