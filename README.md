@@ -1,6 +1,6 @@
 # Topografía Zenit — Landing Page
 
-Landing page ligera para **Topografía Zenit (Ingeniería Topográfica)** con cobertura en **CDMX y Estado de México**, construida con **Tailwind CSS v4** y buenas prácticas de **Google Modern Web Guidance**.
+Landing page ligera para **Topografía Zenit (Ingeniería Topográfica y Fotogramétrica)** con cobertura en **CDMX y Estado de México**, construida con **Tailwind CSS v4** y buenas prácticas de **Google Modern Web Guidance**.
 
 - **Sitio oficial:** https://zenittopografiacdmx.com.mx
 - **Alias Cloudflare Pages:** https://topografia-zenit.pages.dev
